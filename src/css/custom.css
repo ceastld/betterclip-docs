@@ -712,6 +712,12 @@
   font-size: 0.75rem;
 }
 
+@media (max-width: 640px) {
+  .footer__links {
+    gap: 0.3rem 0.85rem;
+  }
+}
+
 /* ---------- Misc chrome ---------- */
 
 .theme-back-to-top-button {

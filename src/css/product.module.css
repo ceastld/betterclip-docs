@@ -1,0 +1,217 @@
+.product,
+.community {
+  --site-action: var(--ifm-color-primary-darkest);
+  --site-on-action: #fff;
+  --site-gutter: clamp(1.25rem, 4vw, 3rem);
+  color: var(--ifm-font-color-base);
+}
+
+:global([data-theme='dark']) .product,
+:global([data-theme='dark']) .community {
+  --site-action: var(--ifm-color-primary-lightest);
+  --site-on-action: #101c2f;
+}
+
+.product {
+  margin-inline: auto;
+  width: min(100%, 80rem);
+  padding: clamp(1.25rem, 4.6vw, 4.75rem) var(--site-gutter) 4rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4.5vw, 4.5rem);
+  padding: clamp(1.75rem, 5vw, 4.5rem);
+  border: 1px solid var(--bc-border-subtle);
+  border-radius: 1.5rem;
+  background: var(--bc-surface-subtle);
+}
+
+.hero h1,
+.community h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.2rem, 4.05vw, 4.15rem);
+  font-weight: 720;
+  letter-spacing: -0.05em;
+  line-height: 1.17;
+}
+
+.lead {
+  max-width: 32rem;
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.06rem, 1.4vw, 1.24rem);
+  line-height: 1.75;
+  color: var(--bc-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.primary,
+.primary:hover {
+  background: var(--site-action);
+  color: var(--site-on-action);
+}
+
+.secondary {
+  border-color: var(--bc-border-strong);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+}
+
+.primary:hover,
+.secondary:hover {
+  text-decoration: none;
+}
+
+.primary:hover {
+  background: color-mix(in srgb, var(--site-action) 90%, var(--site-on-action));
+}
+
+.secondary:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.platform {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.75rem 0 0;
+  color: var(--bc-text-muted);
+  font-size: 0.9rem;
+}
+
+.platform a,
+.backLink,
+.communityDetails a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.preview {
+  min-width: 0;
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  border: 1px solid var(--bc-border-subtle);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--ifm-color-primary) 9%, var(--ifm-background-color));
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.55rem;
+  box-shadow: var(--bc-shadow-lg);
+}
+
+.featureGrid,
+.communityDetails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+
+.feature,
+.communityDetails section {
+  padding: 1.5rem;
+  border: 1px solid var(--bc-border-subtle);
+  border-radius: 0.9rem;
+}
+
+.feature,
+.feature:hover {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.feature:hover {
+  border-color: var(--ifm-color-primary);
+  background: var(--bc-surface-subtle);
+}
+
+.feature h2,
+.communityDetails h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.15rem;
+}
+
+.feature h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.feature h2 span {
+  color: var(--ifm-color-primary);
+  font-size: 0.95rem;
+}
+
+.feature p,
+.communityDetails p {
+  margin: 0;
+  color: var(--bc-text-muted);
+}
+
+.community {
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 4rem) var(--site-gutter) 4rem;
+}
+
+.communityIntro {
+  padding-block: 0 1.5rem;
+}
+
+.backLink {
+  margin-bottom: 1.25rem;
+}
+
+.communityDetails a {
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    width: min(100%, 37rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 1.3rem;
+    border-radius: 1rem;
+  }
+
+  .featureGrid,
+  .communityDetails {
+    grid-template-columns: 1fr;
+  }
+}

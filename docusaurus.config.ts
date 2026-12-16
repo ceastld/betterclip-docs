@@ -2,10 +2,11 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type {PluginOptions as LocalSearchOptions} from '@easyops-cn/docusaurus-search-local';
+import {siteLinks} from './src/siteLinks';
 
 const config: Config = {
-  title: 'Cea 剪贴板',
-  tagline: 'eaclip（ClipHost）Windows 剪贴板管理工具使用文档',
+  title: 'eaclip',
+  tagline: 'Windows 剪贴板管理器',
   favicon: 'img/favicon.ico',
   headTags: [
     {
@@ -46,7 +47,7 @@ const config: Config = {
       {
         hashed: true,
         language: ['en', 'zh'],
-        docsRouteBasePath: '/',
+        docsRouteBasePath: '/docs',
         indexBlog: false,
         indexPages: false,
       } satisfies LocalSearchOptions,
@@ -59,7 +60,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          routeBasePath: '/',
+          routeBasePath: 'docs',
         },
         blog: false,
         theme: {
@@ -75,7 +76,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Cea 剪贴板',
+      title: 'eaclip',
       logo: {
         alt: 'Cea 剪贴板',
         src: 'img/logo.png',
@@ -88,8 +89,13 @@ const config: Config = {
           label: '文档',
         },
         {
-          to: '/changelog',
-          label: '更新日志',
+          to: '/docs/changelog',
+          label: '更新记录',
+          position: 'left',
+        },
+        {
+          to: '/community',
+          label: '讨论与反馈',
           position: 'left',
         },
         {
@@ -97,13 +103,8 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/ceastld/eaclip/releases/latest',
+          href: siteLinks.release,
           label: '下载',
-          position: 'right',
-        },
-        {
-          href: 'https://github.com/QuickerHub/cea-action-issues/issues',
-          label: '反馈',
           position: 'right',
         },
       ],
@@ -111,12 +112,11 @@ const config: Config = {
     footer: {
       style: 'light',
       links: [
-        {label: '使用说明', to: '/usage'},
-        {label: '安装和配置', to: '/install'},
-        {label: '常见问题', to: '/faq'},
-        {label: '更新日志', to: '/changelog'},
-        {label: '下载', href: 'https://github.com/ceastld/eaclip/releases/latest'},
-        {label: '问题反馈', href: 'https://github.com/QuickerHub/cea-action-issues/issues'},
+        {label: '使用文档', to: '/docs/'},
+        {label: '安装与配置', to: '/docs/install'},
+        {label: '常见问题', to: '/docs/faq'},
+        {label: '讨论与反馈', to: '/community'},
+        {label: 'GitHub', href: siteLinks.repository},
       ],
       copyright: `© ${new Date().getFullYear()} Cea 剪贴板（eaclip）`,
     },

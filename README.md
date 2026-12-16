@@ -1,8 +1,10 @@
-# Cea 剪贴板文档站
+# eaclip 官网
 
-Cea 剪贴板（eaclip / ClipHost，Rust + GPUI）的用户文档站，使用 [Docusaurus](https://docusaurus.io/) 生成。
+Cea 剪贴板（eaclip / ClipHost，Rust + GPUI）的产品主页、使用文档和社区入口，使用 [Docusaurus](https://docusaurus.io/) 生成。
 
-- 文档网站：https://clip.alinko.cc/ （Cloudflare Workers，push `main` 自动部署）
+- 官网：https://clip.alinko.cc/ （Cloudflare Workers，push `main` 自动部署）
+- 使用文档：https://clip.alinko.cc/docs/
+- 讨论与反馈：https://clip.alinko.cc/community
 - Cloudflare Pages 项目 `betterclip-docs`：https://betterclip-docs.pages.dev/ （需配置 `CLOUDFLARE_API_TOKEN` 后由 Actions 上传）
 - 下载：[ceastld/eaclip Releases](https://github.com/ceastld/eaclip/releases/latest)
 
@@ -13,15 +15,17 @@ Cea 剪贴板（eaclip / ClipHost，Rust + GPUI）的用户文档站，使用 [D
 
 | docs/user | 站点页面 |
 | --- | --- |
-| README.md | `/`（简介） |
-| usage.md | `/usage` 使用说明 |
-| features.md | `/features` 功能清单 |
-| install.md | `/install` 安装和配置 |
-| hotkeys.md、settings.md | `/hotkeys`、`/settings`（「快捷键和设置」分组） |
-| faq.md | `/faq` 常见问题 |
-| known-issues.md | `/known-issues` 已知问题 |
-| CHANGELOG.md | `/changelog` 更新日志 |
+| README.md | `/docs/`（简介） |
+| usage.md | `/docs/usage` 使用说明 |
+| features.md | `/docs/features` 功能清单 |
+| install.md | `/docs/install` 安装和配置 |
+| hotkeys.md、settings.md | `/docs/hotkeys`、`/docs/settings`（「快捷键和设置」分组） |
+| faq.md | `/docs/faq` 常见问题 |
+| known-issues.md | `/docs/known-issues` 已知问题 |
+| CHANGELOG.md | `/docs/changelog` 更新日志 |
 | 其它新增 .md | 自动加入侧栏（更新日志之前） |
+
+官网和讨论入口在 `src/pages/`。已发布的旧文档路径通过 `static/_redirects` 跳转。
 
 `legacy/legacy-changelog.md` 是 .NET 时代 BetterClip 0.30.x 的手工存档，原样复制到「历史存档」。
 

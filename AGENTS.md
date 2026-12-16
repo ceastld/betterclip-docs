@@ -1,4 +1,4 @@
-# AGENTS — betterclip-docs（Cea 剪贴板文档站）
+# AGENTS — betterclip-docs（eaclip 官网）
 
 Docusaurus 3 静态站。内容**由产品仓 `ceastld/CeaQuickerTools` main 的 `docs/user/` 生成**，见 README。
 
@@ -18,7 +18,8 @@ node scripts/sync-user-docs.mjs --src ../CeaQuickerTools/docs/user
 npm run build
 ```
 
-- `routeBasePath: '/'`；`.md` 按 CommonMark 解析（`markdown.format: 'detect'`），不支持 MDX 组件。
+- 产品主页与讨论入口在 `src/pages/`，文档使用 `routeBasePath: 'docs'`。旧文档路径在 `static/_redirects` 保留跳转。
+- `.md` 按 CommonMark 解析（`markdown.format: 'detect'`），不支持 MDX 组件。
 - 侧栏来自 `sidebars.generated.json`（脚本生成）。
 - `wrangler.jsonc` 是 Workers 配置（`assets.directory: build`），**不要**写 `pages_build_output_dir`。
 - push `main` = 生产发布；未经用户要求不 push。
