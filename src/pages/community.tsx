@@ -12,10 +12,10 @@ export default function CommunityPage() {
         <header className={styles.communityIntro}>
           <Link className={styles.backLink} to="/">← eaclip 首页</Link>
           <h1>讨论与反馈</h1>
-          <p className={styles.lead}>在「剪贴板」的 Quicker 讨论区和其他用户交流。浏览帖子可以直接进入，发帖需要登录 Quicker。</p>
+          <p className={styles.lead}>在 eaclip 社区交流使用经验、提出建议和反馈问题。帖子公开可读，发帖和回复使用 Alinko 账号。</p>
           <div className={styles.actions}>
-            <Link className={styles.primary} href={siteLinks.quickerNewTopic}>在 Quicker 发帖</Link>
-            <Link className={styles.secondary} href={siteLinks.quickerTopics}>浏览讨论</Link>
+            <Link className={styles.primary} href={siteLinks.newTopic}>发布帖子</Link>
+            <Link className={styles.secondary} href={siteLinks.community}>浏览讨论</Link>
           </div>
         </header>
 
