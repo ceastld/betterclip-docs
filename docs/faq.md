@@ -35,8 +35,8 @@ description: "不需要。0.31.12 起正式版使用 GPUI 原生界面，不依�
 ## 启动失败或闪退
 
 1. 启动错误或程序崩溃（Rust panic）时会弹出原生错误框，显示原因、诊断日志位置和栈摘要；按 `Ctrl` + `C` 可复制内容。
-2. 双击便携包里的 `Start-ClipHostDiagnostics.cmd`（Quicker 安装版的程序目录通常是 `%LOCALAPPDATA%\Programs\ClipHostRust`）。诊断结束后把提示的反馈 ZIP 和复现说明一起发送。
-3. 诊断输出在 `%LOCALAPPDATA%\ClipHostRust\diagnostics`，**不会自动上传**；不采集剪贴板正文、历史 / 收藏数据库、账号凭据或完整配置，但日志里可能含本机路径，发送前可自行查看。
+2. 双击便携包里的 `Start-ClipHostDiagnostics.cmd`（Quicker 安装版的程序目录通常是 `%LOCALAPPDATA%\Programs\ClipHostRust`）。诊断结束后，按[问题反馈](#问题反馈)中的说明提交复现步骤。
+3. 诊断输出在 `%LOCALAPPDATA%\ClipHostRust\diagnostics`，**不会自动上传**；不采集剪贴板正文、历史 / 收藏数据库、账号凭据或完整配置，但日志里可能含本机路径，公开前请检查并移除隐私信息。
 4. 程序日志在数据文件夹的 `logs` 子目录里。
 
 已有 ClipHost 进程时，诊断只采集现况，不会重启或结束它。
@@ -67,7 +67,7 @@ description: "不需要。0.31.12 起正式版使用 GPUI 原生界面，不依�
 
 ## 提示"旧数据库格式不受支持"
 
-请通过 [反馈仓库](https://github.com/QuickerHub/cea-action-issues/issues) 联系作者。作者可按需提供只读的结构采集脚本 `Get-ClipHostStorageSchema.cmd`：只读取表名和列名，不读取内容、不修改数据库。
+请在 [eaclip Issues](https://github.com/ceastld/eaclip/issues) 提交错误提示，无需上传数据库。作者可按需提供只读的结构采集脚本 `Get-ClipHostStorageSchema.cmd`。它只读取表名和列名，不读取内容，也不修改数据库。
 
 ## 快捷键没反应
 
@@ -114,4 +114,8 @@ description: "不需要。0.31.12 起正式版使用 GPUI 原生界面，不依�
 
 ## 问题反馈
 
-[QuickerHub/cea-action-issues](https://github.com/QuickerHub/cea-action-issues/issues)。反馈时请附版本号、Windows 版本、x64 / ARM64、复现步骤；需要时附诊断 ZIP。**不要公开贴含隐私的剪贴板内容。**
+请到 [eaclip Issues](https://github.com/ceastld/eaclip/issues) 搜索已有问题。找到相同问题时可直接补充信息，没找到时可新建 Issue。功能建议也在这里提交。
+
+报告故障时，请附上 eaclip 版本、Windows 版本、系统架构（x64 或 ARM64）、复现步骤和错误提示。
+
+**Issue 公开可见。** 请勿粘贴含隐私的剪贴板内容。如需附上截图、日志或诊断 ZIP，请先移除敏感信息。

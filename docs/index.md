@@ -36,4 +36,4 @@ eaclip 是 Windows 剪贴板管理工具（程序名 ClipHost，Rust + GPUI 原�
 ## 下载与反馈
 
 - 下载：[eaclip Releases](https://github.com/ceastld/eaclip/releases/latest)
-- 问题反馈与功能建议：[QuickerHub/cea-action-issues](https://github.com/QuickerHub/cea-action-issues/issues)
+- 在 [eaclip Issues](https://github.com/ceastld/eaclip/issues) 反馈问题或提出功能建议

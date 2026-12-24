@@ -102,7 +102,7 @@ description: "下文 \"  \" 指主键盘 Esc 下方的反引号键（Windows 键
 - `M` 打开右键菜单——请直接右键条目。
 - 列表里的 `Ctrl` + `Space` 切换单行选中。
 
-尚未提供的绑定请通过 [反馈仓库](https://github.com/QuickerHub/cea-action-issues/issues) 提交建议；未列出的按键不表示已经提供。
+如需新增快捷键绑定，请在 [eaclip Issues](https://github.com/ceastld/eaclip/issues) 提交建议。
 
 ## 鼠标操作
 
