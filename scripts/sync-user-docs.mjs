@@ -1,17 +1,7 @@
 #!/usr/bin/env node
-/**
- * Generate the site's docs/ from the product repo's user docs (docs/user).
- *
- * Source of truth: ceastld/CeaQuickerTools main → docs/user/*.md
- * Output:          docs/*.md (fully regenerated) + sidebars.generated.json
- *
- * Usage:
- *   node scripts/sync-user-docs.mjs --src <path-to-docs/user> [--out docs] [--check]
- *
- * Do not hand-edit docs/: change docs/user in the product repo instead.
- * Hand-maintained pages that are not generated live in legacy/ and are copied as-is.
- */
-
+// Generate the public user guide from ceastld/eaclip main. Only publish PAGES.
+// Run node scripts/sync-user-docs.mjs --src ../eaclip/docs [--check].
+import {editChangelog} from "./edit-changelog.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
@@ -23,19 +13,30 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
  * `group` puts the page into a sidebar category.
  */
 const PAGES = [
-  {src: "README.md", id: "index", slug: "/", title: "简介", label: "简介"},
-  {src: "usage.md", id: "usage", title: "使用说明"},
-  {src: "features.md", id: "features", title: "功能清单"},
-  {src: "install.md", id: "install", title: "安装和配置"},
-  {src: "hotkeys.md", id: "hotkeys", title: "快捷键", group: "快捷键和设置"},
-  {src: "settings.md", id: "settings", title: "设置", group: "快捷键和设置"},
-  {src: "faq.md", id: "faq", title: "常见问题"},
-  {src: "known-issues.md", id: "known-issues", title: "已知问题"},
-  {src: "CHANGELOG.md", id: "changelog", title: "更新日志"},
+  {src: "README.md", id: "index", slug: "/", title: "使用手册", label: "手册首页"},
+  {src: "quick-start.md", id: "quick-start", title: "快速入门", group: "开始使用"},
+  {src: "install.md", id: "install", title: "安装与更新", group: "开始使用"},
+  {src: "fusion.md", id: "fusion", title: "工作台与动作", group: "开始使用"},
+  {src: "usage.md", id: "usage", title: "查找与粘贴", group: "剪贴板与收藏"},
+  {src: "favorites.md", id: "favorites", title: "收藏与整理", group: "剪贴板与收藏"},
+  {src: "cloud.md", id: "cloud", title: "云端收藏", group: "剪贴板与收藏"},
+  {src: "devices.md", id: "devices", title: "设备互传与同步", group: "剪贴板与收藏"},
+  {src: "menu.md", id: "menu", title: "超级菜单与文件", group: "剪贴板与收藏"},
+  {src: "screenshot.md", id: "screenshot", title: "截图与标注", group: "截图与录屏"},
+  {src: "pin.md", id: "pin", title: "贴图", group: "截图与录屏"},
+  {src: "raishot.md", id: "raishot", title: "文字识别 OCR", group: "截图与录屏"},
+  {src: "recording.md", id: "recording", title: "录屏与 GIF", group: "截图与录屏"},
+  {src: "hotkeys.md", id: "hotkeys", title: "快捷键速查", group: "设置与进阶"},
+  {src: "settings.md", id: "settings", title: "设置说明", group: "设置与进阶"},
+  {src: "features.md", id: "features", title: "功能一览", group: "设置与进阶"},
+  {src: "favorite-image.md", id: "favorite-image", title: "用命令行收藏 PNG", group: "设置与进阶"},
+  {src: "faq.md", id: "faq", title: "常见问题", group: "帮助与更新"},
+  {src: "known-issues.md", id: "known-issues", title: "已知问题", group: "帮助与更新"},
+  {src: "CHANGELOG.md", id: "changelog", title: "更新日志", group: "帮助与更新"},
 ];
 
 /** Hand-maintained pages copied from legacy/ (appended to the sidebar). */
-const LEGACY = [{file: "legacy-changelog.md", id: "legacy-changelog", group: "历史存档"}];
+const LEGACY = [{file: "legacy-changelog.md", id: "legacy-changelog"}];
 
 /** Anything matching these must never reach the public site. */
 const FORBIDDEN = [
@@ -58,7 +59,7 @@ function parseArgs(argv) {
     else if (a === "--out") out.out = argv[++i];
   }
   if (!out.src) {
-    console.error("usage: sync-user-docs.mjs --src <docs/user dir> [--out docs] [--check]");
+    console.error("usage: sync-user-docs.mjs --src <eaclip/docs> [--out docs] [--check]");
     process.exit(2);
   }
   return {src: path.resolve(out.src), out: path.resolve(out.out), check: out.check};
@@ -83,16 +84,27 @@ function stripTodos(md) {
 
 /** Rewrite links to sibling source files so they resolve to the generated files. */
 function rewriteLinks(md, fileMap) {
-  return md.replace(/\]\(([^)\s#]+\.md)(#[^)\s]*)?\)/g, (m, target, hash = "") => {
-    if (/^[a-z]+:\/\//i.test(target)) return m;
-    const base = path.posix.basename(target);
-    const mapped = fileMap.get(base) ?? fileMap.get(base.toLowerCase());
-    if (!mapped) {
-      console.warn(`warn: link to unknown doc ${target}`);
-      return m;
-    }
-    return `](./${mapped}${hash})`;
-  });
+  // Old eaclip releases still refer to renamed sections and the previous issue tracker.
+  return md
+    .replaceAll("install.md#选哪种架构", "install.md#下载架构")
+    .replaceAll("usage.md#贴顶晾衣绳", "menu.md#贴顶超级菜单")
+    .replaceAll("](../examples/", "](https://github.com/ceastld/eaclip/tree/main/examples/")
+    .replaceAll("](../services/favorites/README.md)", "](./settings.md#alinko-账号)")
+    .replaceAll("[QuickerHub/cea-action-issues]", "[eaclip Issues]")
+    .replaceAll("](https://github.com/QuickerHub/cea-action-issues/issues)", "](https://github.com/ceastld/eaclip/issues)")
+    .replace(/\]\(([^)\s#]+\.md)(#[^)\s]*)?\)/g, (m, target, hash = "") => {
+      if (/^[a-z]+:\/\//i.test(target)) return m;
+      if (target.startsWith("../")) {
+        return `](https://github.com/ceastld/eaclip/blob/main/${target.slice(3)}${hash})`;
+      }
+      const base = path.posix.basename(target);
+      const mapped = fileMap.get(base) ?? fileMap.get(base.toLowerCase());
+      if (!mapped) {
+        console.warn(`warn: link to unknown doc ${target}`);
+        return m;
+      }
+      return `](./${mapped}${hash})`;
+    });
 }
 
 function firstH1(md) {
@@ -105,7 +117,7 @@ function firstParagraph(md) {
   for (const block of body.split(/\n\s*\n/)) {
     const t = block.trim();
     if (!t || /^[#>|\-*`!<]/.test(t)) continue;
-    return t.replace(/\s+/g, " ").replace(/[*`[\]]/g, "").replace(/\(([^)]*)\)/g, "").slice(0, 150);
+    return t.replaceAll("`` ` ``", "反引号").replace(/\s+/g, " ").replace(/[*`[\]]/g, "").replace(/\(([^)]*)\)/g, "").slice(0, 150);
   }
   return null;
 }
@@ -118,7 +130,7 @@ function frontMatter(fields) {
   const lines = ["---"];
   for (const [k, v] of Object.entries(fields)) {
     if (v === undefined || v === null) continue;
-    lines.push(`${k}: ${typeof v === "number" ? v : yamlStr(v)}`);
+    lines.push(`${k}: ${typeof v === "number" || typeof v === "boolean" ? v : yamlStr(v)}`);
   }
   lines.push("---", "");
   return lines.join("\n");
@@ -138,16 +150,7 @@ function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!fs.existsSync(args.src)) throw new Error(`source not found: ${args.src}`);
 
-  const srcFiles = fs.readdirSync(args.src).filter((f) => f.toLowerCase().endsWith(".md")).sort();
-  const known = new Map(PAGES.map((p) => [p.src.toLowerCase(), p]));
-  const pages = PAGES.filter((p) => srcFiles.some((f) => f.toLowerCase() === p.src.toLowerCase()));
-  // Extra pages added to docs/user later are published too (after the known ones).
-  for (const f of srcFiles) {
-    if (known.has(f.toLowerCase())) continue;
-    const id = f.replace(/\.md$/i, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-    pages.splice(pages.length - 1, 0, {src: f, id, title: null});
-  }
-
+  const pages = PAGES;
   const fileMap = new Map();
   for (const p of pages) {
     fileMap.set(p.src, `${p.id}.md`);
@@ -159,8 +162,15 @@ function main() {
   const problems = [];
   pages.forEach((p, i) => {
     const raw = fs.readFileSync(path.join(args.src, p.src), "utf8").replace(/^\uFEFF/, "");
-    problems.push(...scanForbidden(`docs/user/${p.src}`, raw));
-    let body = rewriteLinks(stripTodos(raw), fileMap).trimEnd() + "\n";
+    problems.push(...scanForbidden(`docs/${p.src}`, raw));
+    const source = p.id === "changelog" ? editChangelog(raw, (version) => {
+      const file = path.join(ROOT, "updates", `${version}.md`);
+      if (!fs.existsSync(file)) return null;
+      const text = fs.readFileSync(file, "utf8");
+      problems.push(...scanForbidden(`updates/${version}.md`, text));
+      return text;
+    }) : raw;
+    const body = rewriteLinks(stripTodos(source), fileMap).trimEnd() + "\n";
     const h1 = firstH1(body);
     const title = p.title ?? h1 ?? p.id;
     const fm = frontMatter({
@@ -168,12 +178,13 @@ function main() {
       title: p.id === "index" ? (h1 ?? title) : title,
       sidebar_label: p.label ?? title,
       sidebar_position: i + 1,
+      hide_table_of_contents: p.id === "index" ? true : undefined,
       slug: p.slug,
       description: firstParagraph(body) ?? undefined,
       custom_edit_url: null,
     }).replace('custom_edit_url: "null"', "custom_edit_url: null");
     const banner =
-      "<!-- 本页由 scripts/sync-user-docs.mjs 从产品仓 docs/user 自动生成，请勿直接修改。 -->\n\n";
+      "<!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->\n\n";
     outputs.set(`${p.id}.md`, fm + banner + body);
   });
 
@@ -201,8 +212,7 @@ function main() {
     cat.items.push(id);
   };
   for (const p of pages) push(p.id, p.group);
-  for (const l of LEGACY) if (outputs.has(l.file)) push(l.id, l.group);
-  for (const c of groups.values()) if (c.label === "历史存档") c.collapsed = true;
+  // Keep old bookmarks working without surfacing retired products in the handbook.
   const sidebarJson = JSON.stringify({docsSidebar: sidebar}, null, 2) + "\n";
 
   // Compare with current state.

@@ -1,39 +1,46 @@
 ---
 id: "index"
-title: "eaclip（Cea 剪贴板）使用文档"
-sidebar_label: "简介"
+title: "EaClip 使用手册"
+sidebar_label: "手册首页"
 sidebar_position: 1
+hide_table_of_contents: true
 slug: "/"
-description: "eaclip 是 Windows 剪贴板管理工具（程序名 ClipHost，Rust + GPUI 原生界面）。本目录是它的使用说明，适用于 0.32.0。"
+description: "EaClip 可以找回复制过的文字、图片和文件，也能截图、标注、贴图和录屏。第一次用？装好 Windows 版，跟着练习试一次粘贴。"
 ---
-<!-- 本页由 scripts/sync-user-docs.mjs 从产品仓 docs/user 自动生成，请勿直接修改。 -->
+<!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->
 
-# eaclip（Cea 剪贴板）使用文档
+# EaClip 使用手册
 
-eaclip 是 Windows 剪贴板管理工具（程序名 ClipHost，Rust + GPUI 原生界面）。本目录是它的使用说明，适用于 **0.32.0**。
+EaClip 可以找回复制过的文字、图片和文件，也能截图、标注、贴图和录屏。第一次用？装好 Windows 版，跟着练习试一次粘贴。
 
-| 文档 | 内容 |
-| --- | --- |
-| [安装与配置](./install.md) | Quicker「剪贴板 n10」安装、x64 便携包、与安装版共存、数据位置、开机自启、卸载 |
-| [使用说明](./usage.md) | 打开窗口、托盘、粘贴、便捷粘贴、收藏、聚合搜索、超级菜单、局域网配对 / 互传与设备同步 |
-| [功能清单](./features.md) | 按设置页列出当前版本的功能，以及尚未开放的功能 |
-| [快捷键](./hotkeys.md) | 全局快捷键默认值、窗口内按键、CapsLock 引导键、鼠标操作 |
-| [设置说明](./settings.md) | 设置页各分类的选项、默认值和取值范围 |
-| [常见问题](./faq.md) | 打不开、闪退诊断、安全软件告警、「剪贴板」与「剪贴板 n10」区别等 |
-| [已知问题](./known-issues.md) | 当前版本已知限制、尚未确认根因的问题、旧版（0.30.x）问题 |
-| [更新记录](./changelog.md) | eaclip 公开发布的版本（0.31.12 起） |
+## 从这里开始
 
-## 名称对照
+- [安装与更新](./install.md) 选择 Windows 安装包或便携版，打开工作台。
+- [快速入门](./quick-start.md) 连续复制两句话，找回第一句，再把它存进收藏。
+- [认识工作台](./fusion.md) 找到截图、录屏和图库，设置常用动作的快捷键。
 
-| 名称 | 说明 |
-| --- | --- |
-| eaclip | 剪贴板产品的公开发布名。当前下载包名为 `eaclip-<版本>-windows-x64.zip`；历史 ARM64 包保留 |
-| ClipHost / `cliphost-app.exe` | 程序本体（Rust + GPUI 原生界面，不需要 WebView2，也不需要 .NET） |
-| 剪贴板 n10 | Quicker 里用来安装、启动这个程序的动作 |
-| 超级菜单 n10 | Quicker 里打开超级菜单的配套动作，使用同一个宿主程序 |
-| 旧版 ClipHost（0.30.x） | 以前的 .NET + WebView 版本，已被 0.31.x 取代，不再更新 |
+## 剪贴板与收藏
+
+- [找回上一条复制记录](./usage.md) 过滤文字、图片和文件，选择一条或多条粘贴。
+- [收藏常用内容](./favorites.md) 给常用回复加星标，用收藏夹整理资料。
+- [同步收藏](./cloud.md) 在另一台电脑上继续用，或在网页中整理收藏。
+- [在两台电脑间传文件](./devices.md) 连接设备，发送文件，同步文字和图片。
+- [打开超级菜单](./menu.md) 切换窗口，浏览文件，处理选中的文字。
+
+## 截图与录屏
+
+- [截图与标注](./screenshot.md) 框选区域，画箭头，打马赛克，滚动截长图。
+- [贴图](./pin.md) 让图片或文字留在其他窗口上方，随时对照。
+- [识别文字](./raishot.md) 从屏幕或已保存的图片中提取文字。
+- [录屏与 GIF](./recording.md) 录下操作和讲解，截取一段导出为动图。
+
+## 设置与帮助
+
+- [快捷键速查](./hotkeys.md) 查看默认按键，修改或清除冲突的组合。
+- [设置说明](./settings.md) 调整外观、粘贴方式、隐私和数据位置。
+- [常见问题](./faq.md) 排查启动、粘贴和同步问题。
+- [已知问题](./known-issues.md) 核对系统支持范围和使用限制。
 
 ## 下载与反馈
 
-- 下载：[eaclip Releases](https://github.com/ceastld/eaclip/releases/latest)
-- 在 [eaclip Issues](https://github.com/ceastld/eaclip/issues) 反馈问题或提出功能建议
+[下载 EaClip](https://github.com/ceastld/eaclip/releases/latest) · [更新日志](./changelog.md) · [功能一览](./features.md) · [提交问题或建议](https://github.com/ceastld/eaclip/issues)

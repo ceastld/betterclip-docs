@@ -1,0 +1,122 @@
+.example, .practice {
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.example {display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:9px 12px 9px 20px}
+.example p {margin:0;user-select:all}
+.example button, .exercise button, .download {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  border-radius:8px;
+  border:1px solid var(--line-strong);
+  background:var(--ifm-background-color);
+  color:var(--ifm-color-primary);
+  min-height:42px;
+  font:inherit;
+  font-size:14px;
+  padding:6px 14px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.download {background:#1261e7;color:white;border:0;font-weight:600;padding:8px 17px;margin-bottom:1rem}
+.download:hover {color:white;background:#0b51cd;text-decoration:none}
+.example button:hover, .exercise button:hover, .exercise button[aria-pressed=true] {
+  border-color:var(--ifm-color-primary);
+  color:var(--ifm-color-primary);
+  background:var(--bc-accent-soft);
+}
+.practice {container-type:inline-size;text-align:center; padding:22px 24px; margin-bottom:24px; font-size:15px}
+.practice figcaption {font-weight:600;margin-bottom:1rem}
+.practice [role=status] {color:var(--muted);margin-top:1rem;font-size:14px}
+.practice label {display:flex;justify-content:center;align-items:center;gap:8px}
+.practice input[type=range] {width:42%; accent-color:var(--ifm-color-primary)}
+.pin {
+  display:grid;
+  max-width:320px;
+  margin:0 auto 14px;
+  background:white;
+  color:#141e31;
+  border-radius:10px;
+}
+.pin>* {grid-area:1/1;align-self:center;width:100%;font-weight:700;font-size:20px}
+.pin img {aspect-ratio:2.3;object-fit:cover}
+.photo {max-width:375px;margin:auto;font-size:18px}
+.exercise {display:grid; grid-template-columns:1fr 1fr;gap:1rem;text-align:left}
+.exercise>div {display:grid;gap:.4rem;align-content:start;background:var(--ifm-background-color);padding:14px;border:1px solid var(--line);border-radius:10px}
+.exercise strong {display:flex;align-items:center;gap:7px; font-size:14px; margin-bottom:.25rem}
+.exercise strong svg {color:var(--ifm-color-primary)}
+.exercise button {padding-inline:9px;justify-content:flex-start; color:var(--ink)}
+.exercise p {margin:0; padding:8px 2px}
+@container (width < 355px) {
+  .exercise {grid-template-columns:1fr;gap:10px}
+  .exercise>div {padding:10px}
+}
+@media (max-width:640px) {
+  .exercise {grid-template-columns:1fr;gap:10px}
+  .example {padding-inline:12px;font-size:15px}
+  .example button {padding:5px 10px}
+  .practice {padding:16px 12px}
+}
+
+.panel {max-width:410px;margin:auto;font-size:15px}
+.controls, .ticket, .devices {display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto;flex-wrap:wrap}
+.controls {background:#172235;color:white;width:fit-content;padding:10px 18px;border-radius:14px;font-variant-numeric:tabular-nums}
+.controls button, .answer {
+  min-height:44px;
+  font:inherit;
+  font-size:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:0;
+  color:inherit;
+  background:none;
+  cursor:pointer;
+  padding:6px 9px;
+  border-radius:6px;
+}
+.controls button:disabled {color:#a5b3c5;cursor:default}
+.controls button:hover:not(:disabled) {background:#ffffff20}
+.controls i {width:15px;height:15px;background:#ff535d;border-radius:50%}
+.controls i.stop {border-radius:3px}
+.ticket {
+  background:white;
+  color:#162942;
+  font-weight:600;
+  border-radius:13px;
+  padding:16px;
+  max-width:320px;
+  box-shadow:0 5px 24px #16336b14;
+  text-align:left;
+  line-height:1.6;
+  user-select:none;
+  font-size:16px;
+  gap:18px;
+}
+.ticket img {border-radius:9px;object-fit:cover}
+.ticket+button {color:var(--ifm-color-primary);font-weight:600}
+.answer:hover {background:var(--bc-accent-soft)}
+.original {user-select:all; border-top:1px solid var(--line);padding-top:1rem}
+.devices>div {
+  display:grid;
+  justify-items:center;
+  font-size:14px;
+  background:var(--ifm-background-color);
+  border-radius:10px;
+  box-shadow:0 6px 15px #16336b12;
+  padding:14px;
+  gap:9px;
+}
+.devices svg {color:var(--ifm-color-primary)}
+.devices+label {cursor:pointer;min-height:44px}
+.devices+label input {width:18px;height:18px;accent-color:var(--ifm-color-primary)}
+@container (width < 300px) {
+  .devices {gap:6px}
+  .devices>div {padding:8px;font-size:13px}
+  .ticket img {display:none}
+}

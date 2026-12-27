@@ -1,27 +1,58 @@
 {
   "docsSidebar": [
     "index",
-    "usage",
-    "features",
-    "install",
     {
       "type": "category",
-      "label": "快捷键和设置",
+      "label": "开始使用",
+      "collapsed": false,
+      "items": [
+        "quick-start",
+        "install",
+        "fusion"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "剪贴板与收藏",
+      "collapsed": false,
+      "items": [
+        "usage",
+        "favorites",
+        "cloud",
+        "devices",
+        "menu"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "截图与录屏",
+      "collapsed": false,
+      "items": [
+        "screenshot",
+        "pin",
+        "raishot",
+        "recording"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "设置与进阶",
       "collapsed": false,
       "items": [
         "hotkeys",
-        "settings"
+        "settings",
+        "features",
+        "favorite-image"
       ]
     },
-    "faq",
-    "known-issues",
-    "changelog",
     {
       "type": "category",
-      "label": "历史存档",
-      "collapsed": true,
+      "label": "帮助与更新",
+      "collapsed": false,
       "items": [
-        "legacy-changelog"
+        "faq",
+        "known-issues",
+        "changelog"
       ]
     }
   ]

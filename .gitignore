@@ -22,3 +22,7 @@ yarn-error.log*
 
 .wrangler-dry
 
+
+# Local browser checks
+/output/playwright/
+/.playwright-cli/

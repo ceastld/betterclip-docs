@@ -1,12 +1,19 @@
-const quickerActionId = '9ec53d43-5539-4571-6886-08d8c752bfcb';
 const repository = 'https://github.com/ceastld/eaclip';
 const community = 'https://alinko.cc/_alinko_chat/community/eaclip';
 
 export const siteLinks = {
   repository,
   release: `${repository}/releases/latest`,
-  quickerAction: `https://getquicker.net/Sharedaction?code=${quickerActionId}`,
+  mirror: 'https://cnb.cool/alinko-downloads/eaclip/-/releases',
   community,
   newTopic: community + '/new',
-  issues: 'https://github.com/QuickerHub/cea-action-issues/issues',
+  issues: `${repository}/issues`,
 };
+
+export function windowsDownloads(version: string) {
+  const prefix = `${repository}/releases/download/rust-v${version}/eaclip-${version}-windows-x64`;
+  return {
+    setup: version ? prefix + '-setup.exe' : siteLinks.release,
+    portable: version ? prefix + '.zip' : siteLinks.release,
+  };
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="172" viewBox="0 0 720 172" role="img" aria-labelledby="title desc">
+  <title id="title">剪贴板历史的使用标记</title>
+  <desc id="desc">同一条记录刚复制时左边是红线，粘贴后变为浅蓝线，十分钟后细线消失。</desc>
+  <style>
+    text { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; fill: #202832 }
+    .label { font-size: 17px; font-weight: 600 }
+    .hint { font-size: 14px; fill: #586475 }
+    .item { font-size: 17px }
+    .card { fill: white; stroke: #dbe1e9 }
+  </style>
+  <rect width="720" height="172" rx="14" fill="#f1f4f8"/>
+  <defs>
+    <g id="row">
+      <rect class="card" x="0.5" y="0.5" width="195" height="61" rx="8"/>
+      <path d="M20 24v-3h14v3m-7-3v18m-4 0h8" stroke="#708098" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <text class="item" x="47" y="36">周五项目例会</text>
+    </g>
+    <path id="arrow" d="M0 0h16m-6-6 6 6-6 6" fill="none" stroke="#8694a7" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
+  </defs>
+  <g transform="translate(26 56)">
+    <text class="label" y="-18">刚复制</text>
+    <use href="#row"/>
+    <rect x="2" y="7" width="3" height="48" rx="1.5" fill="#ff0000"/>
+    <text class="hint" y="91">红色标记</text>
+    <use href="#arrow" x="208" y="31"/>
+  </g>
+  <g transform="translate(262 56)">
+    <text class="label" y="-18">粘贴后</text>
+    <use href="#row"/>
+    <rect x="2" y="7" width="3" height="48" rx="1.5" fill="#00ceff"/>
+    <text class="hint" y="91">浅蓝色标记</text>
+    <use href="#arrow" x="208" y="31"/>
+  </g>
+  <g transform="translate(498 56)">
+    <text class="label" y="-18">10 分钟后</text>
+    <use href="#row"/>
+    <text class="hint" y="91">标记消失，记录保留</text>
+  </g>
+</svg>

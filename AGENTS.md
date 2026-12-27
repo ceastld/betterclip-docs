@@ -1,20 +1,20 @@
 # AGENTS — betterclip-docs（eaclip 官网）
 
-Docusaurus 3 静态站。内容**由产品仓 `ceastld/CeaQuickerTools` main 的 `docs/user/` 生成**，见 README。
+Docusaurus 3 静态站。内容**由产品仓 `ceastld/eaclip` main 的 `docs/` 生成**，更新说明可在 `updates/<版本号>.md` 单独改写和配图，见 README。
 
 ## 边界
 
 | 做 | 不做 |
 |----|------|
 | 改站点外壳：配置、样式、同步脚本、workflow | 直接改 `docs/*.md`（会被下一次同步覆盖） |
-| 内容问题 → 改产品仓 `docs/user/` 并通过其公开安全检查 | 往站点放 token、内部路径、私有信息 |
+| 内容问题 → 改产品仓 `docs/` 并通过其公开安全检查 | 往站点放 token、内部路径、私有信息 |
 | 推 `main` → Cloudflare Workers Builds 部署 | `docusaurus deploy`（GitHub Pages） |
 
 ## 命令
 
 ```powershell
 npm ci
-node scripts/sync-user-docs.mjs --src ../CeaQuickerTools/docs/user
+node scripts/sync-user-docs.mjs --src ../eaclip/docs
 npm run build
 ```
 

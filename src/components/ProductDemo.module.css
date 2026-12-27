@@ -1,0 +1,69 @@
+.clipboard, .capture {
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #18263e;
+  line-height: 1.4;
+  user-select: none;
+  text-align: left;
+}
+.clipboard button, .capture button {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.45em;
+  transition: color .15s, background-color .15s;
+}
+.clipboard svg, .capture button svg {width: 1.24em; height: 1.24em}
+.clipboard {
+  width: 100%;
+  padding: 0 1em;
+  background: linear-gradient(115deg,#fff 30%,#f6faff);
+  border-radius: 1.08em;
+  border: 1px solid white;
+  box-shadow: 0 20px 54px #123e7830, 0 4px 14px #0f478217, inset 0 0 0 1px #20487914;
+}
+.top {display:flex; align-items:center; gap:1.3em; height:3.65em; padding:0 .28em}
+.top button {position:relative; gap:.38em; color:#68778e; font-weight:600; height:100%}
+.top button:hover, .top button[aria-pressed=true] {color:#1264ef}
+.top button[aria-pressed=true]::after {content:'';position:absolute;bottom:.36em;width:64%;height:3px;background:#2070fa;border-radius:3px}
+.keys {display:flex;align-items:center;margin-left:auto;gap:.42em;font-size:.8em;color:#607089}
+.keys kbd {font-size:1em;line-height:1.4;min-width:1.8em;padding:.12em .4em;border:1px solid #d9e1ec;background:white;box-shadow:0 1px 0 #ced8e6;color:#495d76;text-align:center;border-radius:.35em}
+.search {display:flex; gap:.55em; align-items:center; height:2.5em; border-radius:.58em; color:#72849e; background:#eff4fa; padding:0 .7em; margin:.42em 0 .55em}
+.search:focus-within {box-shadow:0 0 0 2px #3381ff}
+.search input {appearance:none;width:100%;font:inherit;font-size:.9em;color:#14243e;border:0;outline:none;background:none}
+.search input::placeholder {color:#6b7d95}
+.list {min-height:15em}
+.entry {display:flex;align-items:center;justify-content:space-between; border-bottom:1px solid #e9edf4; height:3.75em}
+.entry:nth-child(1) {background:#e9f2ff; border:1px solid #bed9ff; border-radius:.6em}
+.entry:hover, .entry:focus-within {background:#e2eeff;border-radius:.6em}
+.entry button:first-child {flex:1;justify-content:flex-start;gap:.82em;text-align:left;height:100%;padding-left:.65em;font-size:.94em;font-weight:500}
+.entry button:first-child span {display:grid;place-items:center;width:2.15em;height:2.15em;border-radius:.52em}
+.entry button:last-child {color:#a7b4c7;width:3.3em;height:100%}
+.entry button:last-child:hover {color:#ee9417}
+.entry button[aria-pressed=true] svg {fill:#ffbe35;stroke:#f5ac22}
+.entry img {width:5.6em;height:2.9em;object-fit:cover;border-radius:.32em}
+.status, .empty {display:flex;align-items:center;color:#65758b;font-size:.8em;height:3.05em;padding:0 .4em;gap:.3em}
+.status svg {color:#039771}
+.capture {width:100%; font-size:inherit}
+.selection {position:relative;border:2px solid #1d73fd;box-shadow:0 8px 24px #11387230,0 0 0 1px #ffffffb0}
+.selection img, .selection svg {display:block; width:100%;height:auto;aspect-ratio:360/222;object-fit:cover;border-radius:0!important}
+.selection svg {position:absolute;inset:0;filter:drop-shadow(0 1px 2px #18244b40)}
+.selection i {position:absolute;width:.55em;height:.55em;border:1.5px solid #136dfc;background:white}
+.selection i:nth-of-type(odd) {left:0; margin-left:-.33em}
+.selection i:nth-of-type(even) {right:0;margin-right:-.33em}
+.selection i:nth-of-type(-n+2) {top:0;margin-top:-.33em}
+.selection i:nth-of-type(n+3) {bottom:0;margin-bottom:-.33em}
+.tools {background:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 5px 20px #12335a30;border:1px solid #ffffff; padding:.17em .3em;border-radius:.58em;margin:.54em auto 0}
+.tools button {width:16%; height:2.3em}
+.tools button:hover, .tools button[aria-pressed=true] {background:#e8f2ff;color:#1264ef}
+.tools button:disabled {color:#abb5c2;cursor:default;background:none}
+.tools button:nth-child(3) {color:#176cf5}
+@media (pointer:coarse) {
+  .tools button {height:44px}
+  .entry {height:max(44px, 3.75em)}
+}
