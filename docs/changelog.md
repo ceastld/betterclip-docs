@@ -11,6 +11,12 @@ description: "打开 关于与更新 查看当前版本和检查更新，或下�
 
 打开 **关于与更新** 查看当前版本和检查更新，或[下载最新版](https://github.com/ceastld/eaclip/releases/latest)。
 
+## [EaClip 0.34.9](https://github.com/ceastld/eaclip/releases/tag/rust-v0.34.9)
+
+- OCR 运行库、模型和字典按需下载并校验，优先 CNB，精简安装包和便携包。
+- 恢复旧更新包文件布局，完整保留许可。0.32.28 可优先通过「关于与更新」检查升级。
+- 原数据库缺失时临时使用默认库；改善剪贴板图片色彩配置与透明度。
+
 ## [EaClip 0.34.8](https://github.com/ceastld/eaclip/releases/tag/rust-v0.34.8)
 
 - 图库根据所选素材显示底部操作和右键菜单，工作台根据窗口宽度铺满内容区。
