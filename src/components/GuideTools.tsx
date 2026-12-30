@@ -74,12 +74,15 @@ const subjects: Record<string, IconName> = {
 };
 
 function releaseHeading(child: ReactNode) {
-  if (typeof child === 'string') return releaseLabel(child);
-  // 新版本的标题是 GitHub Release 链接，保留链接属性。
-  if (isValidElement<{children?: ReactNode}>(child) && typeof child.props.children === 'string') {
-    return cloneElement(child, {}, releaseLabel(child.props.children));
-  }
-  return child;
+  const link = isValidElement<{children?: ReactNode}>(child) ? child : null;
+  const text = link ? link.props.children : child;
+  const label = typeof text === 'string' && releaseLabel(text);
+  if (!label) return child;
+  const {version, date} = label;
+  return <>
+    {link ? cloneElement(link, {}, version) : version}
+    {date && <time dateTime={date} title="发布日期（北京时间）">{date}</time>}
+  </>;
 }
 
 export function GuideHeading(props: ComponentProps<'h2'>) {

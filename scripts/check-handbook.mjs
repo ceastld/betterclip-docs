@@ -13,16 +13,26 @@ const release = home.match(/releases\/download\/rust-v(\d+\.\d+\.\d+)\/eaclip-\1
 assert.ok(release, '首页没有可用的 Windows 正式版安装包');
 const changelog = content('docs/changelog/');
 const latest = changelog.match(/github\.com\/ceastld\/eaclip\/releases\/tag\/(rust-v\d+\.\d+\.\d+)["'\s>]/)?.[1];
-const entries = [...changelog.matchAll(/<a\b[^>]*\btable-of-contents__link\b[^>]*>([^<]+)<\/a>/g)].map(m => m[1]);
-const headings = [...changelog.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)].map(m => m[1].replace(/<[^>]*>|\u200b/g, '').trim());
-assert.equal(headings[0], release[1], '更新日志正文首个标题应为当前版本号');
-for (const label of headings) {
-  assert.doesNotMatch(label, /^EaClip\s+\d|^\d+\.\d+\.\d+\s+融合版/, '版本标题含重复名称');
-  assert.ok(entries.includes(label), '更新日志目录与正文标题不一致 ' + label);
+const dates = JSON.parse(readFileSync(new URL('../src/releaseDates.generated.json', import.meta.url)));
+function readLabel([, html]) {
+  const time = html.match(/<time\b[^>]*\bdatetime=["']?(\d{4}-\d{2}-\d{2})["']?[^>]*>([^<]*)<\/time>/i);
+  if (time) assert.equal(time[1], time[2], '发布日期与 time 属性不一致');
+  return {
+    version: html.replace(/<time\b.*?<\/time>|<[^>]*>|\u200b/g, '').trim(),
+    date: time?.[1],
+  };
 }
-const source = readFileSync(new URL('../docs/changelog.md', import.meta.url), 'utf8');
-for (const [, version, date] of source.matchAll(/^## (\d+\.\d+\.\d+)(?: 融合版)?(（\d{4}-\d{2}-\d{2}）)/gm)) {
-  assert.ok(headings.includes(version + date), version + ' 的正文和目录应保留日期');
+const entries = [...changelog.matchAll(/<a\b[^>]*\btable-of-contents__link\b[^>]*>(.*?)<\/a>/gs)].map(readLabel);
+const headings = [...changelog.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)].map(readLabel);
+assert.equal(headings[0].version, release[1], '更新日志正文首个标题应为当前版本号');
+for (const heading of headings) {
+  const {version, date} = heading;
+  assert.deepEqual(entries.find(e => e.version === version), heading, '更新日志目录与正文不一致 ' + version);
+  if (!/^(?:EaClip\s+)?\d/.test(version)) continue;
+  assert.match(version, /^\d+\.\d+\.\d+$/, '版本标题应只显示版本号');
+  // EaClip previews the next version before its GitHub Release exists.
+  if (heading !== headings[0]) assert.ok(dates[version], '历史版本缺少发布日期 ' + version);
+  assert.equal(date, dates[version], '发布日期与 GitHub 不符 ' + version);
 }
 assert.equal(latest, 'rust-v' + release[1], '更新日志首个正式版和首页下载链接不一致');
 if (process.env.RELEASE_TAG) assert.equal(latest, process.env.RELEASE_TAG, '更新日志未匹配本次发布标签');

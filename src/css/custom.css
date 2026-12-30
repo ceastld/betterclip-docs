@@ -390,6 +390,24 @@
 .docs-doc-id-index .markdown>ul li:hover a {color: var(--ifm-color-primary); text-decoration: none}
 .docs-doc-id-changelog .markdown h2 {border-top: 1px solid var(--line); padding-top: 1.6rem}
 .docs-doc-id-changelog .markdown h2 a {color: var(--ink)}
+.docs-doc-id-changelog :is(.markdown h2, .table-of-contents__link):has(time) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.docs-doc-id-changelog time {
+  order: 1;
+  margin-inline-start: auto;
+  color: var(--bc-text-muted);
+  font-size: 14px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.docs-doc-id-changelog .table-of-contents__link:has(time) {column-gap: 8px}
+.docs-doc-id-changelog .table-of-contents__link time {font-size: 12px}
+.docs-doc-id-changelog .table-of-contents__link:is(:hover, .table-of-contents__link--active) time {color: inherit}
 .docs-doc-id-changelog .markdown h2:first-of-type::before {
   display: inline-block; content: '最新'; font-size: 13px; color: var(--ifm-color-primary);
   padding: 4px 10px; border-radius: 6px; background: var(--bc-accent-soft); vertical-align: middle; margin-right: .65rem;

@@ -1,3 +1,27 @@
+const beijingDate = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+
+// Match the actual tag in each section, including the older fusion releases.
+export function releaseDates(markdown, releases) {
+  const published = new Map(releases
+    .filter(r => !r.draft && !r.prerelease && r.published_at)
+    .map(r => [r.tag_name, r.published_at]));
+  const dates = {};
+  for (const section of markdown.split(/^## /m).slice(1)) {
+    const version = section.match(/^(?:\[EaClip )?(\d+\.\d+\.\d+)(?=[\]（\s]|$)/)?.[1];
+    if (!version) continue;
+    const tag = section.match(/\]\(https:\/\/github\.com\/ceastld\/eaclip\/releases\/tag\/((?:rust|fusion)-v\d+\.\d+\.\d+)\)/)?.[1];
+    const timestamp = published.get(tag);
+    if (!timestamp || !tag.endsWith('-v' + version)) {
+      throw new Error('Missing published GitHub Release for ' + version);
+    }
+    dates[version] = beijingDate.format(new Date(timestamp));
+  }
+  if (!Object.keys(dates).length) throw new Error('No releases in changelog');
+  return dates;
+}
+
 /** Keep the release order, date, download links and platform from eaclip.
  * Only the prose of published versions can be replaced by a site editor.
  */

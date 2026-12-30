@@ -14,7 +14,9 @@ EaClip 的产品主页、下载页、使用手册和社区入口，使用 [Docus
 
 ### 给某一版配图或改写说明
 
-在 `updates/<版本号>.md` 写这一版的正文，例如 [0.32.22](updates/0.32.22.md)。图片放到 `static/img/updates/`，在正文用 `![说明](/img/updates/文件名.svg)` 引用。正文小标题从三级开始。同步保留产品仓的版本顺序、日期、平台、版本说明和下载链接。没有改写稿的版本直接显示原文。撤掉改写稿并重新同步即可恢复原文。
+在 `updates/<版本号>.md` 写这一版的正文，例如 [0.32.22](updates/0.32.22.md)。图片放到 `static/img/updates/`，在正文用 `![说明](/img/updates/文件名.svg)` 引用。正文小标题从三级开始。同步保留产品仓的版本顺序、平台、版本说明和下载链接。没有改写稿的版本直接显示原文。撤掉改写稿并重新同步即可恢复原文。
+
+正文和目录在版本号右侧显示发布日期。官网同步时按更新日志中的 Release 链接匹配 GitHub 正式发布，将 `published_at` 换算为北京时间，写入 `src/releaseDates.generated.json`。历史标题中的日期仅用于保持原有锚点。发版前试构建时，新版本没有发布日期，日期栏留空。正式同步若缺少对应的公开 Release，会在提交前报错。
 
 执行 `npm run sync-docs`、`node --test scripts/edit-changelog.test.mjs` 和 `npm run build`，在 `/docs/changelog/` 核对结果。请用最新的产品仓 main，避免生成过时的记录。
 
@@ -51,6 +53,8 @@ EaClip 的产品主页、下载页、使用手册和社区入口，使用 [Docus
 ```powershell
 npm ci
 npm run sync-docs        # 读取 ../eaclip/docs
+# 仅在核对已发布版本时刷新日期，日常开发可直接使用仓库中的日期文件
+gh api --paginate --slurp 'repos/ceastld/eaclip/releases?per_page=100' | node scripts/sync-release-dates.mjs
 npm run start -- --host 127.0.0.1 --port 3000 --no-open
 npm run typecheck
 npm run build

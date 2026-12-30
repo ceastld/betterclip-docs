@@ -62,10 +62,14 @@ jobs:
 
       - name: Sync user-facing pages from eaclip
         id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           node --test scripts/edit-changelog.test.mjs
           node scripts/sync-user-docs.mjs --src .cache/eaclip/docs
-          git add -A docs sidebars.generated.json
+          gh api --paginate --slurp 'repos/ceastld/eaclip/releases?per_page=100' | node scripts/sync-release-dates.mjs
+          git add -A docs sidebars.generated.json src/releaseDates.generated.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
