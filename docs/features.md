@@ -2,7 +2,7 @@
 id: "features"
 title: "功能一览"
 sidebar_label: "功能一览"
-sidebar_position: 16
+sidebar_position: 17
 description: "从工作台打开常用工具。第一次用 EaClip，可以先做一次复制和粘贴练习，再按需要挑选功能。"
 ---
 <!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->
@@ -71,7 +71,7 @@ description: "从工作台打开常用工具。第一次用 EaClip，可以先�
 
 ## 资源管理器
 
-- **记录资源管理器历史**、**历史记录上限**、**重开菜单显示数量**
+- [最近关闭的文件夹](./settings.md#资源管理器)默认保留 100 条记录，支持搜索、重开和排除指定文件夹
 - "打开 / 另存为"对话框目录跳转并保留文件名
 
 ## 超级菜单（含文件菜单、文本操作）

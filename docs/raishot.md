@@ -2,7 +2,7 @@
 id: "raishot"
 title: "文字识别 OCR"
 sidebar_label: "文字识别 OCR"
-sidebar_position: 12
+sidebar_position: 13
 description: "看到没法选中的一段话，可以直接框选屏幕，把识别结果粘贴到文档。图片已在剪贴板或收藏里时，还可以校对后保存为一条文字收藏。"
 ---
 <!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->

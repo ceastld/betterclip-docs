@@ -4,7 +4,7 @@ name: Sync user docs and deploy
 # descriptions in updates/ even when release notes are regenerated.
 on:
   push:
-    branches: [main]
+    branches: [main, clip-release]
   workflow_dispatch:
   schedule:
     - cron: "17,47 * * * *"
@@ -28,6 +28,9 @@ jobs:
     steps:
       - name: Checkout site
         uses: actions/checkout@v4
+        with:
+          # clip-release is a notification only. Always generate on the latest site main.
+          ref: main
 
       - name: Checkout eaclip user guide
         uses: actions/checkout@v4
@@ -38,6 +41,18 @@ jobs:
           sparse-checkout: docs
           sparse-checkout-cone-mode: true
           persist-credentials: false
+
+      - name: Pin changelog and downloads to the published Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=ceastld/eaclip
+          tag=$(gh api "repos/$repo/releases/latest" --jq '.tag_name')
+          [[ "$tag" =~ ^rust-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$repo/contents/docs/CHANGELOG.md?ref=$tag" > .cache/eaclip/docs/CHANGELOG.md
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -63,6 +78,7 @@ jobs:
         run: |
           npm ci
           npm run build
+          node scripts/check-handbook.mjs
           echo "built=true" >> "$GITHUB_OUTPUT"
 
       - name: Commit regenerated docs

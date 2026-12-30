@@ -19,7 +19,7 @@ const config: Config = {
   url: 'https://clip.alinko.cc',
   baseUrl: '/',
   organizationName: 'ceastld',
-  projectName: 'betterclip-docs',
+  projectName: 'eaclip-docs',
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
   markdown: {

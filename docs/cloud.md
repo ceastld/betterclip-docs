@@ -2,7 +2,7 @@
 id: "cloud"
 title: "云端收藏"
 sidebar_label: "云端收藏"
-sidebar_position: 7
+sidebar_position: 8
 description: "想把常用语带到另一台电脑，或在浏览器里整理收藏，可以开启云端收藏。只打算在本机使用时，保留默认的关闭状态即可。"
 ---
 <!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->

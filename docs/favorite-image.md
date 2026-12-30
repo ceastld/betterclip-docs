@@ -2,7 +2,7 @@
 id: "favorite-image"
 title: "用命令行收藏 PNG"
 sidebar_label: "用命令行收藏 PNG"
-sidebar_position: 17
+sidebar_position: 18
 description: "平时保存图片，可以直接点剪贴板记录旁的星标。本页介绍如何用脚本导入图片、指定收藏夹和核对结果。"
 ---
 <!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->

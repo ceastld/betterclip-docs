@@ -1,6 +1,6 @@
-# AGENTS — betterclip-docs（eaclip 官网）
+# AGENTS — eaclip-docs（EaClip 官网）
 
-Docusaurus 3 静态站。内容**由产品仓 `ceastld/eaclip` main 的 `docs/` 生成**，更新说明可在 `updates/<版本号>.md` 单独改写和配图，见 README。
+Docusaurus 3 静态站。手册由产品仓 `ceastld/eaclip` main 的 `docs/` 生成。生产同步时，更新日志取自 GitHub Latest 对应标签。更新说明可在 `updates/<版本号>.md` 单独改写和配图，见 README。
 
 ## 边界
 

@@ -2,7 +2,7 @@
 id: "recording"
 title: "录屏与 GIF"
 sidebar_label: "录屏与 GIF"
-sidebar_position: 13
+sidebar_position: 14
 description: "先录一段 MP4，检查画面和声音，再截取几秒做成 GIF。"
 ---
 <!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->

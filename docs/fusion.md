@@ -2,7 +2,7 @@
 id: "fusion"
 title: "工作台与动作"
 sidebar_label: "工作台与动作"
-sidebar_position: 4
+sidebar_position: 5
 description: "要找复制记录，单击托盘图标就能打开剪贴板。要截图、录屏或设置快捷键，从开始菜单打开 EaClip，工作台会列出常用工具和已经绑定的按键。"
 ---
 <!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->

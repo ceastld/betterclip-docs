@@ -2,7 +2,7 @@
 id: "known-issues"
 title: "已知问题"
 sidebar_label: "已知问题"
-sidebar_position: 19
+sidebar_position: 20
 description: "这里列出使用限制和仍需进一步确认的现象。程序打不开时，请先看启动失败或闪退。想确认某个问题是否已经修复，可查更新记录。"
 ---
 <!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->

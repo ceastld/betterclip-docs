@@ -11,6 +11,9 @@ const pages = sidebar.flatMap(entry => typeof entry === 'string' ? [entry] : ent
 const lessons = ['quick-start', 'usage', 'screenshot', 'pin', 'raishot', 'recording', 'devices'];
 const release = home.match(/releases\/download\/rust-v(\d+\.\d+\.\d+)\/eaclip-\1-windows-x64-setup\.exe/);
 assert.ok(release, '首页没有可用的 Windows 正式版安装包');
+const latest = content('docs/changelog/').match(/github\.com\/ceastld\/eaclip\/releases\/tag\/(rust-v\d+\.\d+\.\d+)["'\s>]/)?.[1];
+assert.equal(latest, 'rust-v' + release[1], '更新日志首个正式版和首页下载链接不一致');
+if (process.env.RELEASE_TAG) assert.equal(latest, process.env.RELEASE_TAG, '更新日志未匹配本次发布标签');
 const archive = release[0].replace('-setup.exe', '.zip');
 for (const html of [home, downloads]) {
   assert.ok(html.includes(release[0]) && html.includes(archive), '下载入口版本不一致');
@@ -20,7 +23,8 @@ for (const id of pages) {
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, id);
   if (lessons.includes(id)) assert.match(html, /<figure[ >]/, id + ' 缺少互动练习，请检查章节锚点');
   if (id === 'quick-start' || id === 'install') assert.ok(html.includes(release[0]), id + ' 缺少安装包');
-  if (id !== 'changelog') assert.doesNotMatch(html, /getquicker\.net|\bQuicker\b/i, id);
+  // 收藏的 Windows 动作和 Mac 兼容性说明需要提及 Quicker。
+  if (!['changelog', 'favorites', 'macos'].includes(id)) assert.doesNotMatch(html, /getquicker\.net|\bQuicker\b/i, id);
 }
 assert.ok(lessons.every(id => pages.includes(id)), '侧栏缺少带练习的教程');
 assert.doesNotMatch(home + downloads, /getquicker\.net|\bQuicker\b/i);

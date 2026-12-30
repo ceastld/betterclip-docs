@@ -2,7 +2,7 @@
 id: "changelog"
 title: "更新日志"
 sidebar_label: "更新日志"
-sidebar_position: 20
+sidebar_position: 21
 description: "打开 关于与更新 查看当前版本和检查更新，或下载最新版。"
 ---
 <!-- 本页由 scripts/sync-user-docs.mjs 从 eaclip/docs 自动生成，请勿直接修改。 -->
@@ -10,6 +10,21 @@ description: "打开 关于与更新 查看当前版本和检查更新，或下�
 # 更新日志
 
 打开 **关于与更新** 查看当前版本和检查更新，或[下载最新版](https://github.com/ceastld/eaclip/releases/latest)。
+
+## [EaClip 0.34.17](https://github.com/ceastld/eaclip/releases/tag/rust-v0.34.17)
+
+- 在贴图上直接选字后，取消选择即可使用右上角悬浮按钮，按 `Esc` 或双击空白处可关闭贴图。双击文字选词，三击选中整行。
+- 新增本地收藏迁移和单条浏览器书签删除，简化书签连接，粘贴进程和剪贴板黑名单支持搜索多选。详见[完整更新说明](https://github.com/ceastld/eaclip/blob/main/release-notes/rust-v0.34.17.md)。
+
+## [EaClip 0.34.15](https://github.com/ceastld/eaclip/releases/tag/rust-v0.34.15)
+
+- 超级菜单悬停窗口直接显示操作，右键查看详情，相似标题会突出区别。书签页直接显示 Chrome 书签栏。
+- 剪贴板历史支持可编辑的文本悬浮窗和多选粘贴工具栏。设备互传可批量删除本机记录，减少了图片预览和截图待命的内存占用。详见[完整更新说明](https://github.com/ceastld/eaclip/blob/main/release-notes/rust-v0.34.15.md)。
+
+## [EaClip 0.34.14](https://github.com/ceastld/eaclip/releases/tag/rust-v0.34.14)
+
+- 「框选即保存」可直接设置全局快捷键。重新设计截图保存窗口，方便改名、切换最近用过的文件夹和选择格式。
+- 剪贴板图片预览支持原位置顶标注，图钉更靠近鼠标。改进最近关闭的文件夹列表和排除规则管理。详见[完整更新说明](https://github.com/ceastld/eaclip/blob/main/release-notes/rust-v0.34.14.md)。
 
 ## [EaClip 0.34.13](https://github.com/ceastld/eaclip/releases/tag/rust-v0.34.13)
 
@@ -418,3 +433,5 @@ description: "打开 关于与更新 查看当前版本和检查更新，或下�
 融合版 0.34.2 为未公开发布的候选版本，菜单调整已合入 0.34.3。
 
 0.34.7 在安装升级验证中发现兼容性问题，未公开发布。
+
+0.34.16 在书签回归测试中未通过，未公开发布，相关改动由 0.34.17 承接。

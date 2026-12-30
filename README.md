@@ -2,7 +2,7 @@
 
 EaClip 的产品主页、下载页、使用手册和社区入口，使用 [Docusaurus](https://docusaurus.io/) 生成。
 
-- 官网：https://clip.alinko.cc/ （Cloudflare Workers，push `main` 自动部署）
+- 官网：https://clip.alinko.cc/ （[ceastld/eaclip-docs](https://github.com/ceastld/eaclip-docs) 的 `main` 由 Cloudflare Workers 自动部署，Worker 沿用名称 `betterclip-docs`）
 - 使用文档：https://clip.alinko.cc/docs/
 - 讨论与反馈：https://clip.alinko.cc/community
 - Cloudflare Pages 项目 `betterclip-docs`：https://betterclip-docs.pages.dev/ （需配置 `CLOUDFLARE_API_TOKEN` 后由 Actions 上传）
@@ -10,7 +10,7 @@ EaClip 的产品主页、下载页、使用手册和社区入口，使用 [Docus
 
 ## 内容来源
 
-文档同步脚本读取 `ceastld/eaclip` 的 `main` 分支，只发布下表列出的用户文档。请在产品仓修改正文，网站上的 `docs/*.md` 由脚本生成。
+文档同步脚本读取 `ceastld/eaclip` 的 `main` 分支，只发布下表列出的用户文档。生产同步时，`CHANGELOG.md` 单独读取 GitHub Latest 对应的正式标签，防止候选版本提前出现在下载页。请在产品仓修改正文，网站上的 `docs/*.md` 由脚本生成。新增手册页面要同时登记到 `scripts/sync-user-docs.mjs` 的 `PAGES`。
 
 ### 给某一版配图或改写说明
 
@@ -21,7 +21,7 @@ EaClip 的产品主页、下载页、使用手册和社区入口，使用 [Docus
 | 分组 | 产品仓 docs/ 下的来源 |
 | --- | --- |
 | 手册首页 | README.md |
-| 开始使用 | quick-start.md、install.md、fusion.md |
+| 开始使用 | quick-start.md、install.md、macos.md、fusion.md |
 | 剪贴板与收藏 | usage.md、favorites.md、cloud.md、devices.md、menu.md |
 | 截图与录屏 | screenshot.md、pin.md、raishot.md、recording.md |
 | 设置与进阶 | hotkeys.md、settings.md、features.md、favorite-image.md |
@@ -37,8 +37,8 @@ EaClip 的产品主页、下载页、使用手册和社区入口，使用 [Docus
 
 `.github/workflows/site.yml`：
 
-- 触发：push `main`、手动、每 30 分钟定时、`repository_dispatch`（`user-docs-updated` / `clip-release`）。
-- 从公开产品仓拉取 `docs/`，有变化时先构建验证，再提交生成的页面。
+- EaClip 正式发布后推送本站的 `clip-release` 通知分支。同步任务始终检出本站最新的 `main`，从产品仓读取文档，构建并核对更新日志、下载入口与手册后提交生成的页面。不要向通知分支合入代码。
+- 推送 `main`、手动运行和 `repository_dispatch`（`user-docs-updated` / `clip-release`）也会触发同步。保留每半小时的定时任务作为补偿。
 - 有 `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` 时，同时把 `build/` 上传到 Pages 项目 `betterclip-docs`。
 
 | Secret | 用途 |

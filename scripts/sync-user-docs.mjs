@@ -16,6 +16,7 @@ const PAGES = [
   {src: "README.md", id: "index", slug: "/", title: "使用手册", label: "手册首页"},
   {src: "quick-start.md", id: "quick-start", title: "快速入门", group: "开始使用"},
   {src: "install.md", id: "install", title: "安装与更新", group: "开始使用"},
+  {src: "macos.md", id: "macos", title: "Mac 开发版试用", group: "开始使用"},
   {src: "fusion.md", id: "fusion", title: "工作台与动作", group: "开始使用"},
   {src: "usage.md", id: "usage", title: "查找与粘贴", group: "剪贴板与收藏"},
   {src: "favorites.md", id: "favorites", title: "收藏与整理", group: "剪贴板与收藏"},
@@ -83,7 +84,7 @@ function stripTodos(md) {
 }
 
 /** Rewrite links to sibling source files so they resolve to the generated files. */
-function rewriteLinks(md, fileMap) {
+function rewriteLinks(md, fileMap, source) {
   // Old eaclip releases still refer to renamed sections and the previous issue tracker.
   return md
     .replaceAll("install.md#选哪种架构", "install.md#下载架构")
@@ -100,8 +101,7 @@ function rewriteLinks(md, fileMap) {
       const base = path.posix.basename(target);
       const mapped = fileMap.get(base) ?? fileMap.get(base.toLowerCase());
       if (!mapped) {
-        console.warn(`warn: link to unknown doc ${target}`);
-        return m;
+        throw new Error(`docs/${source} links to ${target}, which is missing from PAGES. Check the link or register the page before syncing.`);
       }
       return `](./${mapped}${hash})`;
     });
@@ -170,7 +170,7 @@ function main() {
       problems.push(...scanForbidden(`updates/${version}.md`, text));
       return text;
     }) : raw;
-    const body = rewriteLinks(stripTodos(source), fileMap).trimEnd() + "\n";
+    const body = rewriteLinks(stripTodos(source), fileMap, p.src).trimEnd() + "\n";
     const h1 = firstH1(body);
     const title = p.title ?? h1 ?? p.id;
     const fm = frontMatter({
