@@ -1,9 +1,10 @@
-import {useEffect, useRef, useState, type ComponentProps} from 'react';
+import {Children, cloneElement, isValidElement, useEffect, useRef, useState, type ComponentProps, type ReactNode} from 'react';
 import {useLocation, useHistory} from '@docusaurus/router';
 import Heading from '@theme/MDXComponents/Heading';
 import Icon, {type IconName} from './Icon';
 import Lesson, {type LessonName} from './Lesson';
 import {useDownloads} from '../useDownloads';
+import {releaseLabel} from '../releaseLabel';
 import styles from './GuideTools.module.css';
 
 const relocated: Record<string, string[]> = {
@@ -72,6 +73,15 @@ const subjects: Record<string, IconName> = {
   从这里开始: 'book', 剪贴板与收藏: 'clipboard', 截图与录屏: 'crop', 设置与帮助: 'folder', 下载与反馈: 'download',
 };
 
+function releaseHeading(child: ReactNode) {
+  if (typeof child === 'string') return releaseLabel(child);
+  // 新版本的标题是 GitHub Release 链接，保留链接属性。
+  if (isValidElement<{children?: ReactNode}>(child) && typeof child.props.children === 'string') {
+    return cloneElement(child, {}, releaseLabel(child.props.children));
+  }
+  return child;
+}
+
 export function GuideHeading(props: ComponentProps<'h2'>) {
   const {pathname} = useLocation();
   const page = pathname.replace(/\/$/, '').split('/').pop();
@@ -80,7 +90,8 @@ export function GuideHeading(props: ComponentProps<'h2'>) {
   const lesson = lessons[page + '/' + props.id];
   return <>
     <Heading as="h2" {...props}>
-      {icon && <Icon name={icon} size={23}/>}{props.children}
+      {icon && <Icon name={icon} size={23}/>}
+      {page === 'changelog' ? Children.map(props.children, releaseHeading) : props.children}
     </Heading>
     {((page === 'quick-start' && props.id === '1-打开剪贴板') || (page === 'install' && props.id === '独立安装包')) &&
       <a className={styles.download} href={setup}><Icon name="windows" size={17}/>下载 Windows 安装包</a>}
