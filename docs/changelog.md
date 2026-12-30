@@ -11,6 +11,11 @@ description: "打开 关于与更新 查看当前版本和检查更新，或下�
 
 打开 **关于与更新** 查看当前版本和检查更新，或[下载最新版](https://github.com/ceastld/eaclip/releases/latest)。
 
+## [EaClip 0.34.18](https://github.com/ceastld/eaclip/releases/tag/rust-v0.34.18)
+
+- 剪贴板顶部移除了截图按钮。点底部的齿轮即可到工作台截图，也可以在工作台或首次使用引导里关闭「截图与录屏」。
+- 新增剪贴板历史备份与导入，支持向 Excel 拖入或粘贴单张图片，修复向 QQ 和微信拖出图片的问题。详见[完整更新说明](https://github.com/ceastld/eaclip/blob/main/release-notes/rust-v0.34.18.md)。
+
 ## [EaClip 0.34.17](https://github.com/ceastld/eaclip/releases/tag/rust-v0.34.17)
 
 - 在贴图上直接选字后，取消选择即可使用右上角悬浮按钮，按 `Esc` 或双击空白处可关闭贴图。双击文字选词，三击选中整行。
