@@ -37,6 +37,8 @@ description: "使用 Intel 或 AMD 处理器的 Windows 64 位电脑，推荐下
 
 ## 便携包
 
+**便携版没有固定的安装目录。** 解压到哪里，程序就从哪里运行。请把程序和[剪贴板数据](#数据位置)放在不同的文件夹中。例如，可以把程序解压到 `D:\Apps\EaClip`，把数据保留在默认位置。EaClip 不允许将程序目录或其子目录选作数据文件夹。
+
 如果只想解压运行，下载[最新正式版](https://github.com/ceastld/eaclip/releases/latest)里的 **便携版**。也可以在 [CNB 国内镜像](https://cnb.cool/alinko-downloads/eaclip/-/releases) 中选择同一版本的 ZIP。
 
 1. 找到 `eaclip-<版本>-windows-x64.zip`。需要校验时，下载对应的 `.SHA256SUMS.txt` 核对 SHA-256。
@@ -88,7 +90,11 @@ description: "使用 Intel 或 AMD 处理器的 Windows 64 位电脑，推荐下
 
 ## 数据位置
 
-打开 **数据管理 → 剪贴板数据**，点 **打开目录** 查看当前文件夹。新电脑默认使用 `%LOCALAPPDATA%\BetterClipTauri`。升级时会继续使用已保存的位置，首次从旧版切换时也会查找原有数据库。
+在 **数据管理 → 剪贴板数据** 中点 **打开目录**，即可查看 EaClip 当前使用的数据文件夹。备份或迁移时，请以这里打开的目录为准。
+
+Windows 版 EaClip 沿用了早期版本的文件夹名 `BetterClipTauri`。如果电脑上没有旧数据，首次启动时默认使用 `%LOCALAPPDATA%\BetterClipTauri`。
+
+升级时，EaClip 优先使用已保存的数据位置。如果没有位置记录，EaClip 会先检查默认目录中的 `userdata.db`，找不到时再查找旧版数据库。
 
 | 文件或目录 | 保存的内容 |
 | --- | --- |
@@ -138,7 +144,7 @@ description: "使用 Intel 或 AMD 处理器的 Windows 64 位电脑，推荐下
 
 请先按[数据位置](#数据位置)核对并备份。删除数据后，历史、收藏和配置将无法从应用内恢复。**同一用户的便携版和安装版共用这些数据。**
 
-确认不再需要后，可以清理当前数据目录、保存位置记录的 `%LOCALAPPDATA%\BetterClipTauri` 和存放诊断输出的 `%LOCALAPPDATA%\ClipHostRust`。截图、贴图和录屏请在卸载前另行检查。
+确认不再需要后，可以清理当前数据目录和存放诊断输出的 `%LOCALAPPDATA%\ClipHostRust`。如果更改过数据位置，默认目录里可能还留有旧数据。要清除位置记录，只需删除 `%LOCALAPPDATA%\BetterClipTauri\application-data-root.json`。截图、贴图和录屏请在卸载前另行检查。
 
 ### 已经删除程序，如何恢复系统快捷键？
 
